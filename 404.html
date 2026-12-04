@@ -548,6 +548,18 @@ footer{background:#0a0a0b;color:#8b8a87;font-size:13px;padding:40px 28px 60px;te
 @keyframes heroSpot{0%{transform:translate(-22%,4%)}50%{transform:translate(4%,-6%)}100%{transform:translate(24%,5%)}}
 @keyframes heroBeam{0%{background-position:150% 0}60%,100%{background-position:-50% 0}}
 html:not(.hset) .hero .stagewrap,html:not(.hset) .hero .hr{opacity:0;animation:hsfb .3s 2.5s forwards}@keyframes hsfb{to{opacity:1}}.hero .stagewrap,.hero .hr{transition:opacity .35s ease}
+/* 04.12 library block: bundle left, monitor right, single skills below */
+.lib2{padding-top:110px}
+.lib2 .ltop{max-width:1240px;margin:30px auto 0;padding:0 28px;display:grid;grid-template-columns:minmax(360px,480px) minmax(0,1fr);gap:24px 44px;align-items:center}
+.lib2 .ltop .paypick{margin:0;padding:0;max-width:none}
+.lib2 .ltop .fan{height:200px!important;max-width:none}
+.lib2 .ltop .fn{width:138px!important;border-radius:13px!important}
+.lib2 .ltop .fn1{left:0!important}.lib2 .ltop .fn4{right:0!important}
+.lib2 .ltop .fn2{left:calc(50% - 141px)!important}.lib2 .ltop .fn3{left:calc(50% + 3px)!important}
+.lib2 .lmon.mon{padding:0;background:none}
+.lib2 .lmon .flowc{height:auto!important}.lib2 .lmon .fslide{position:relative}
+.lib2 .singles+.fchips{margin-bottom:18px}
+@media (max-width:980px){.lib2{padding-top:70px}.lib2 .ltop{grid-template-columns:minmax(0,1fr)}.lib2 .ltop .fan{height:104px!important}.lib2 .ltop .fn{width:92px!important;border-radius:10px!important}.lib2 .ltop .fn2{left:calc(50% - 95px)!important}}
 </style></head><body>
 <svg width="0" height="0" style="position:absolute"><symbol id="st" viewBox="0 0 24 24"><path fill="#d97757" d="M12 1.5l1.6 7.1 5.6-4.7-3.3 6.5 7.1-.1-6.6 2.7 5.3 4.8-6.9-1.7.6 7.2L12 16.7l-3.4 6.6.6-7.2-6.9 1.7 5.3-4.8L1 10.3l7.1.1L4.8 3.9l5.6 4.7z"/></symbol></svg>
 
@@ -555,7 +567,7 @@ html:not(.hset) .hero .stagewrap,html:not(.hset) .hero .hr{opacity:0;animation:h
  <button type="button" class="mbtn" id="mbtn" aria-expanded="false" aria-controls="mpanel"><span class="mbars"><i></i><i></i></span>Menu</button>
  <a class="pillbtn" href="#offer">Christmas price until 24.12 · 4 skills $49</a>
  <div class="mpanel" id="mpanel" hidden><p class="mono">All sections</p>
-  <a href="#intro"><b>Intro</b><small>Claude edits your reels while you sleep</small></a>
+  <a href="#intro"><b>Intro</b><small>Create your reel like a constructor</small></a>
   <a href="#library2"><b>Skills &amp; prices</b><small>The library of skills and the bundle</small></a>
   <a href="#setup"><b>Set up</b><small>The whole process, on one screen</small></a>
   <a href="#more"><b>Additional offers</b><small>Posts, viral check, sounds and moves</small></a>
@@ -658,17 +670,28 @@ const FIL=[['all','All'],['re','Real estate'],['talk','Talking head'],['3d','Vis
 const DESK=[
  {ph:'re3d',label:'Showreel',word:'',scr:'flow',dash:'ai-ad-reels-pro',id:'ads',vid:'m_show',cmd:'/ai-ad-reels-pro make my reel'}];
 const SILK=`<div class="silk" aria-hidden="true"><canvas id="silkc" class="silkc"></canvas></div>`;
+const MONITOR=`<div class="mon lmon">
+ <div class="flowc" id="flowc" tabindex="0" aria-roledescription="carousel" aria-label="Our desk setups">
+  ${DESK.map((p,i)=>`<div class="fslide" data-i="${i}"><div class="fstg">${p.word?`<div class="word">${p.word}</div>`:''}<div class="fcrop">${stage(p.ph,screenHTML(p))}</div></div></div>`).join('')}
+ </div>
+${DESK.length>1?'':'<style>.mon .tline{display:none}.flowc{cursor:default}</style>'} <div class="tline"><button type="button" class="tb" data-d="-1" aria-label="Previous">←</button>
+  <div class="ttrack"><div class="tfill"></div><input type="range" id="trange" min="0" max="${DESK.length-1}" step="0.01" value="0" aria-label="Scroll the desk setups">
+   <div class="tstops">${DESK.map((p,i)=>`<button type="button" data-i="${i}"><i></i><span>${p.label}</span></button>`).join('')}</div></div>
+  <button type="button" class="tb" data-d="1" aria-label="Next">→</button></div>
+</div>`;
 const LIB2=`
 <section class="lib2 dk" id="library2" aria-label="Library of skills">
- <div class="silk2" aria-hidden="true"><canvas class="silkc"></canvas></div>
  <div class="head"><h2>The library of skills.<br><em>Choose what fits you best.</em></h2><p>Every skill, its scenes and its price. Tap a filter to see the skills for your kind of video.</p></div>
- <div class="fchips" role="tablist">${FIL.map(([k,n],i)=>`<button type="button" data-f="${k}" class="${i?'':'on'}">${n}</button>`).join('')}</div>
+ <div class="ltop">
  <div class="paypick" id="offer"><p>How much do you want to pay per skill?</p>
   <div class="pseg" role="radiogroup"><button type="button" data-m="bundle" class="on" role="radio" aria-checked="true"><i class="lim">Christmas price — until 24.12</i><b>Bundle · $49</b><small>4 skills · $12.25 each</small><span class="fan"><span class="fn fn1"><img src="th/rib.jpg" alt="Ribbon Talking Head" loading="lazy"></span><span class="fn fn2"><img src="th/dyn.jpg" alt="Real Estate Dynamic Caption" loading="lazy"></span><span class="fn fn3"><img src="th/wbh.jpg" alt="Word Behind the Head" loading="lazy"></span><span class="fn fn4"><img src="th/vox.jpg" alt="Vox Style Collage" loading="lazy"></span></span></button></div>
   <div class="storecta"><a class="pillbtn gbtn storebtn bunbtn" href="${G}ai-video-editing-bundle-claude-skills?wanted=true" target="_blank" rel="noopener"><img class="gwm" src="gumroad.svg" alt="Gumroad"><span class="gt">Get 4 skills · $49 →</span></a><a class="storelink" href="https://eightsensesmedia.gumroad.com" target="_blank" rel="noopener">Visit our Gumroad store →</a></div>
   <div class="incl"><span>Every skill includes</span><i>Dashboard library</i><i>PDF guide</i><i>Fonts, sounds, camera moves</i><i>Updates</i><i>Commercial use</i></div>
   </div>
+ `+MONITOR+`
+ </div>
  <h3 class="singles" id="singles">Single skills</h3>
+ <div class="fchips" role="tablist">${FIL.map(([k,n],i)=>`<button type="button" data-f="${k}" class="${i?'':'on'}">${n}</button>`).join('')}</div>
  <div class="lnav"><div class="lnbar"><button type="button" class="lnb" data-d="-1">← Previous skill</button><div class="lmid"><span class="lcnt"><b id="lcn">1</b> / <i id="lct">10</i></span><span id="lcname"></span></div><button type="button" class="lnb nx" data-d="1">Next skill →</button></div>
  <div class="ltabs" id="ltabs">${P.map((p,i)=>`<button type="button" data-i="${i}">${p.name}</button>`).join('')}</div></div>
  <div class="lwrap"><div class="lgest" aria-hidden="true"><span class="lhand"></span><b>Swipe to see more skills</b></div><button type="button" class="lbtn" data-d="-1" aria-label="Back">←</button><div class="lgrid" id="lgrid">${P.map(p=>`<article class="lcard" data-c="${CAT[p.id].join(' ')}" data-g="${p.grp}">
@@ -678,24 +701,13 @@ const LIB2=`
    <a class="pillbtn gbtn" href="${p.url}" data-one="${p.url}" data-b="${p.url}" data-bt="${'Get the skill →'}" target="_blank" rel="noopener"><img class="gwm" src="gumroad.svg" alt="Gumroad"><span class="gt">Get the skill →</span></a></article>`).join('')}</div><button type="button" class="lbtn" data-d="1" aria-label="Forward">→</button></div>
  <div class="ltl"><div class="ltrack"><div class="lfill"></div><input type="range" id="lrange" min="0" max="1000" value="0" aria-label="Scroll through the skills"><div class="lstops" id="lstops"></div></div></div>
 </section>`;
-const CAROUSEL=`<section class="mon dk" id="studio" aria-label="Design is done">
- <div class="head"><h2>Create your reel <em>like a constructor.</em></h2><div class="hp"><p>A ready-made interactive dashboard inside your Claude, with the templates already made.</p><a class="grbadge dkb" href="https://eightsensesmedia.gumroad.com"><img class="grg" src="gumroad-g.svg" alt=""><span><small>All skills are listed on</small><img class="grw" src="gumroad.svg" alt="Gumroad"></span></a></div></div>
- <div class="flowc" id="flowc" tabindex="0" aria-roledescription="carousel" aria-label="Our desk setups">
-  ${DESK.map((p,i)=>`<div class="fslide" data-i="${i}"><div class="fstg">${p.word?`<div class="word">${p.word}</div>`:''}<div class="fcrop">${stage(p.ph,screenHTML(p))}</div></div></div>`).join('')}
- </div>
-${DESK.length>1?'':'<style>.mon .tline{display:none}.flowc{cursor:default}</style>'} <div class="tline"><button type="button" class="tb" data-d="-1" aria-label="Previous">←</button>
-  <div class="ttrack"><div class="tfill"></div><input type="range" id="trange" min="0" max="${DESK.length-1}" step="0.01" value="0" aria-label="Scroll the desk setups">
-   <div class="tstops">${DESK.map((p,i)=>`<button type="button" data-i="${i}"><i></i><span>${p.label}</span></button>`).join('')}</div></div>
-  <button type="button" class="tb" data-d="1" aria-label="Next">→</button></div>
 
- <div class="marq" aria-hidden="true"><div class="mtrack">${[...MQ,...MQ].map(([f,n])=>`<figure class="scard"><video data-src="sc2v/${f}.mp4" data-poster="sc2/${f}.jpg" muted loop playsinline preload="none"></video><figcaption>${n}</figcaption></figure>`).join('')}</div></div>
-</section>`;
 let h=`
 <section class="hero" id="intro" aria-label="Intro">`+SILK+`
  <div class="giant">CLAUDE</div>
  <div class="hgrid">
   <div class="hl"><p class="mono" style="opacity:.6;margin:0 0 16px">Claude Code skills · not prompts</p>
-   <h1>Claude edits<br>your reels<br><em>while you sleep.</em></h1><p class="agency">For agencies and creators: client reels in every style.</p></div>
+   <h1>Create your<br>reel <em>like a</em><br><em>constructor.</em></h1><p class="agency">A ready-made interactive dashboard inside your Claude, with the templates already made.</p></div>
   <div class="stagewrap">${stage('hands','<video class="herov" src="v2/ads2.mp4?v=720" poster="v2/ads2.jpg?v=720" autoplay muted loop playsinline preload="auto"></video>',
    glass('Claude Code','/ai-ad-reels-pro make my reel','left:-26%;top:6%',0,star)+
    glass('Stills approved','6 of 6 · rendering','right:-26%;top:8%',1,'<span style="color:#2f9e4f;font-weight:700">✓</span>')+
@@ -707,7 +719,6 @@ let h=`
    <div class="cta"><a class="pillbtn big" href="#library2">Go to your reels ↓</a></div></div>
  </div>
 </section>
-`+CAROUSEL+`
 
 `+LIB2+`
 `;
